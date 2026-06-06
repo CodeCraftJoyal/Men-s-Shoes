@@ -1,0 +1,471 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+    <title>Men's Shoes Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', Arial, sans-serif;
+}
+
+body{
+    background:antiquewhite;
+}
+
+/* HEADER */
+header{
+    background:#111;
+    color:#fff;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+header h1{
+    font-size:28px;
+    font-weight:800;
+}
+
+header nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:600;
+}
+
+/* TITLE */
+.section-title{
+    padding:30px 40px;
+    font-size:34px;
+    font-weight:800;
+}
+
+/* PRODUCT GRID */
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:30px;
+    padding:20px 40px 60px;
+    perspective:1200px;
+}
+
+/* CARD */
+.card{
+    border-radius:22px;
+    padding:20px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(40px) scale(0.95);
+    transition:all 0.8s ease;
+    animation:float 4s ease-in-out infinite;
+}
+
+/* Scroll reveal active */
+.card.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+/* stagger floating */
+.card:nth-child(2){ animation-delay:0.4s; }
+.card:nth-child(3){ animation-delay:0.8s; }
+.card:nth-child(4){ animation-delay:1.2s; }
+
+/* Shine effect */
+.card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-75%;
+    width:50%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0.4),
+        rgba(255,255,255,0)
+    );
+    transform:skewX(-25deg);
+}
+
+.card:hover::before{
+    animation:shine 0.9s ease-in-out;
+}
+
+/* Hover 3D */
+.card:hover{
+    transform:translateY(-14px) rotateX(6deg) rotateY(-6deg);
+    box-shadow:0 25px 50px rgba(0,0,0,0.3);
+    animation-play-state:paused;
+}
+
+/* COLORS */
+.red{ background:linear-gradient(135deg,#ff416c,#ff4b2b); }
+.blue{ background:linear-gradient(135deg,#2193b0,#6dd5ed); }
+.black{ background:linear-gradient(135deg,#232526,#414345); }
+
+/* IMAGE */
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:contain;
+    transition:transform 0.5s ease;
+}
+
+.card:hover img{
+    transform:scale(1.18) rotate(-6deg);
+}
+
+/* TEXT */
+.card h2{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:800;
+}
+
+.card p{
+    margin-top:6px;
+    font-size:16px;
+    opacity:0.9;
+}
+
+/* PRICE PULSE */
+.price{
+    margin-top:10px;
+    font-size:20px;
+    font-weight:800;
+    animation:pulse 2s infinite;
+}
+
+/* BUTTON + RIPPLE */
+.card a{
+    position:relative;
+    overflow:hidden;
+    display:inline-block;
+    margin-top:18px;
+    padding:10px 24px;
+    background:#fff;
+    color:#000;
+    border-radius:30px;
+    font-weight:700;
+    text-decoration:none;
+    transition:transform 0.3s ease;
+}
+
+.card a:hover{
+    transform:scale(1.1);
+}
+
+.card a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    background:rgba(0,0,0,0.2);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    opacity:0;
+}
+
+.card a:active::after{
+    width:200px;
+    height:200px;
+    opacity:0;
+    transition:width 0.6s ease, height 0.6s ease, opacity 1s ease;
+}
+
+/* FOOTER */
+footer{
+    background:#111;
+    color:#fff;
+    text-align:center;
+    padding:18px;
+}
+
+/* KEYFRAMES */
+@keyframes shine{
+    0%{ left:-75%; }
+    100%{ left:125%; }
+}
+
+@keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+}
+
+@keyframes pulse{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.05); }
+    100%{ transform:scale(1); }
+}
+</style>
+
+</head>
+
+<body style="background-color: antiquewhite;">
+
+<header>
+    <h1>NIKE STYLE</h1>
+    
+    <nav>
+        <a href="index.html"></a>
+        
+    <header>
+    
+    <nav>
+        <a href="index.html">Men</a>
+    </nav>
+</header>
+
+</header>
+
+<div class="section-title">Men's Shoes</div>
+
+<div class="products">
+
+<!-- CARD 1 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/b5e26fde-056a-4d7e-b315-3f13185d428a/NIKE+V5+RNR.png">
+    <h2>Nike V5 RNR</h2>
+    <p>Men's Running Shoes</p>
+    <div class="price">₹8,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+<!-- CARD 2 -->
+<div class="card blue">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/c7f1ae81-4d92-42bd-9a5b-378a56d52152/NIKE+SHOX+RIDE+2+PRM.png">
+    <h2>Nike Shox Ride</h2>
+    <p>Premium Sports Shoes</p>
+    <div class="price">₹12,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+<!-- CARD 3 -->
+<div class="card black">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3d59029c-604e-4f35-88ad-00fa76f19e38/AIR+JORDAN+1+MID+SE+%28GS%29.png">
+    <h2>Air Jordan 1 Mid</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹13,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+<!-- CARD 4 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/201aa025-8557-439f-9f29-919088286ce4/AIR+MAX+FIRE.png">
+    <h2>Nike Air Max Fire</h2>
+    <p>Men's Casual Shoes</p>
+    <div class="price">₹16,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 5 -->
+<div class="card blue">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/654141ae-1e26-429d-b644-52b25052fc8c/AIR+FORCE+1+%2707+LV8.png">
+    <h2>Air Force 1 '07 LV8</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹10,795</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 6 -->
+<div class="card black">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/735593be-d93f-4159-ba15-516a69d3f53f/NIKE+SB+PS8.png">
+    <h2>Nike SB PS8</h2>
+    <p>Men's Skateboarding Shoes</p>
+    <div class="price">₹11,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 7 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/deaad533-893d-4cf9-8a23-ea5de97c844c/NIKE+GATO.png">
+    <h2>Nike Gato</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹12,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 8 -->
+<div class="card blue">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/fd5068d2-a9fe-4075-9555-71ffff53e4b2/NIKE+GATO.png">
+    <h2>Nike Gato</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹12,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+<!-- card 9 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/abbc2d6e-05e7-4c9c-9060-3bbd090a1136/NIKE+ZOOM+VOMERO+5+SE.png">
+    <h2>Nike Zoom Vomero 5 SE</h2>
+    <p>Men's Running Shoes</p>
+    <div class="price">₹14,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+
+
+<!-- card 10 -->
+<div class="card black">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/cea0253b-8ad3-4ba1-9644-c82fddb93aa9/NIKE+COURT+VISION+LO.png">
+    <h2>Nike Court Vision LO</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹13,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+
+
+<!-- card 11 -->
+
+<div class="card blue">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/63fb30fd-b8b2-47fa-ba5a-d1070df2f158/NIKE+DUNK+LOW+RETRO+SE.png">
+    <h2>Dunk Low Retro SE</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+
+
+
+
+<!-- card 12 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/50726e82-5f52-49c3-af66-beab206fc0ba/AIR+JORDAN+MULE.png">
+    <h2>Air Jordan Mule</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- card 13 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto,u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/cc4a042f-e9e3-45fb-9cf4-b717480b1225/JORDAN+LUKA+.77+PF.png">
+    <h2>Luka 77 PF Gum Basketball Shoes</h2>
+    <p>Men's Basketball Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+
+
+
+
+
+
+<!-- card 14 -->
+<div class="card black">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e2bb8640-8739-4da4-a24c-5f295c2770e8/NIKE+STRUCTURE+26.png">
+    <h2>Run Defy Road Running Shoes</h2>
+    <p>Men's Running Shoes</p>
+    <div class="price">₹14,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+
+
+
+<!-- card 15 -->
+<div class="card blue">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/b7d9211c-26e7-431a-ac24-b0540fb3c00f/AIR+FORCE+1+%2707.png">
+    <h2>Air Force 1 '07</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 16 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/e783e052-9360-4afb-adb8-c4e9c0f5db07/NIKE+AIR+MAX+NUAXIS.png">
+    <h2>Nike Launch</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+
+
+<!-- card 17 -->
+<div class="card black">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/25811d76-7a1b-4645-beeb-e4a323e1feb7/NIKE+AIR+MAX+PLUS.png">
+    <h2>Nike Air Max Plus</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 18 -->
+<div class="card blue">
+    <img src="https://static.nike.com/a/images/t_web_pdp_535_v2/f_auto/f094af40-f82f-4fb9-a246-e031bf6fc411/WMNS+AIR+FORCE+1+%2707.png">
+    <h2>Air Force 1 07 Mini Jewel</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 19 -->
+<div class="card red">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/abf29e1c-cff0-44b3-a5f3-e6db9b5b7b6a/KILLSHOT+2.png">
+    <h2>Killshot 2 Shoes</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+<!-- card 20 -->
+<div class="card black">
+    <img src="https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/2a642bf9-9313-4a87-a279-f20e3eaca670/NIKE+FIELD+GENERAL.png">
+    <h2>Sb Malor Shoes</h2>
+    <p>Men's Lifestyle Shoes</p>
+    <div class="price">₹15,999</div>
+    <a href="https://www.nike.com/in/w/shoes-y7ok">Buy Now</a>
+</div>
+</div>
+
+
+
+
+
+
+
+</div>
+
+<footer>
+    © 2025 Nike Style Store | Demo Website
+</footer>
+<script>
+/* Scroll reveal animation */
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{ threshold:0.2 });
+
+cards.forEach(card => observer.observe(card));
+</script>
+<script>
+function logout(){
+    localStorage.removeItem("loggedIn");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
